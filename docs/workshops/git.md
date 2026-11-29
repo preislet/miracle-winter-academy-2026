@@ -53,28 +53,193 @@ it. Git gives you that. This session builds the **review loop** used for the res
 
     ### Learning goals
 
-    - Work with branches, merges and pull requests in your GitHub repository
+    - Review a pull request prepared by an AI agent, and know what to look for
+    - Resolve a merge conflict and check the result with tests
     - Use `git worktree` to run several AI agents in parallel without them colliding
-    - Run automated tests before merging changes
-    - Review an AI-generated pull request critically
+    - Use tests as a gate before merging, and know what they cannot catch
 
     ### What we will do
 
-    1. **Quick recap** of the review loop: commit, diff, revert.
-    2. **Pull request workflow** in your `miracle-academy` repository: push a feature branch,
-       open a pull request on github.com, review it (including one the agent prepared), and
-       resolve a merge conflict.
-    3. **Worktrees for parallel agents.** Create two worktrees from one repository, run an agent
-       in each on a different task, then compare and merge the results.
-    4. **Tests as a gate.** Add `testthat` (R) or `pytest` (Python) tests, run them before merging,
-       and see a test catch an agent's subtle bug.
-    5. **Optional: continuous integration.** A minimal GitHub Actions workflow that runs the tests
-       on every pull request (your token needs the *Workflows* permission, see below).
+    All in one small R project, `cbc-report` (per-patient summaries of synthetic blood counts,
+    with testthat tests), which comes with its history and four prepared branches.
+
+    1. **Recap and set-up** (~10 min). The review loop in one slide; the project into your
+       GitHub repository.
+    2. **Pull requests** (~30 min). Review a pull request an agent prepared, then merge two
+       colleagues' branches that change the same line.
+    3. **Parallel agents** (~25 min). Two worktrees, one agent in each, two pull requests.
+    4. **Tests as a gate** (~20 min). An agent's refactoring that looks fine in the diff.
+    5. **Optional: continuous integration.** The tests run on GitHub for every pull request.
+
+    ### Get started
+
+    - [ ] **Create the empty repository and the token** as described in
+        [Connecting to GitHub safely](#connecting-to-github-safely), steps 1 and 2 (including
+        the *Workflows* permission).
+    - [ ] **Get the project.** It comes as a Git *bundle*: a whole repository, with its
+        history and branches, in one file. Replace `<you>` with your GitHub username:
+
+        ```bash
+        cd ~/miracle-academy
+        curl -LO https://github.com/rse-cuni/training-materials/raw/main/Miracle-Winter-Academy/miracle-git-advanced/cbc-report.bundle
+        git clone cbc-report.bundle cbc-report
+        cd cbc-report
+        git fetch --update-head-ok origin 'refs/heads/*:refs/heads/*'   # every branch as a local branch
+        git remote remove origin
+        git config --global credential.https://github.com.useHttpPath true
+        git remote add origin https://github.com/<you>/miracle-academy.git
+        git push -u origin main          # main first: it becomes the default branch
+        git push -u origin --all         # then all the other branches
+        ```
+
+        At the first push Git asks for your login: the token goes in place of the password (see
+        [step 3](#3-connect-your-project)).
+
+    - [ ] **Check that it works:**
+
+        ```bash
+        Rscript tests/run_tests.R      # [ FAIL 0 | WARN 0 | SKIP 0 | PASS 13 ]
+        Rscript scripts/report.R       # report: 18 patients, 3 with anaemia, 4 with neutropenia
+        ```
+
+    | Branch | What it is |
+    |---|---|
+    | `main` | the project |
+    | `agent/lymphopenia` | a change prepared by an AI agent |
+    | `feature/round-report` | a colleague's change |
+    | `feature/units-in-names` | another colleague's change |
+    | `agent/faster-summary` | an agent's refactoring |
+
+    ??? abstract "Part 1: Review the agent's pull request"
+
+        An agent added a new clinical flag on the branch `agent/lymphopenia`. Its message ends
+        with *"All tests pass."* They do. Is it ready to merge?
+
+        1. On github.com, in your repository: **Pull requests → New pull request**, compare
+           `agent/lymphopenia` into `main`, and create it.
+        2. Open **Files changed** and read every line with this checklist:
+            - **Scope:** does it change only what was asked? Watch for *"while here…"*.
+            - **Tests:** were existing tests changed or deleted? A red flag even when everything
+              is green.
+            - **New code:** does it come with its own tests?
+            - **Domain:** units, thresholds, clinical definitions: things only you can judge.
+            - **Message vs diff:** the commit message is a summary, not evidence.
+        3. Comment on the lines that worry you (click the **+** next to a line).
+        4. Finish the review with **Request changes**, then fix the branch yourself or ask the
+           agent to, and review again.
+
+        !!! success "Checkpoint"
+            You can name what the agent changed besides the new flag, and why the tests still
+            pass.
+
+    ??? abstract "Part 2: Two colleagues, one line"
+
+        `feature/round-report` and `feature/units-in-names` were written independently and both
+        change the same line of `R/summary.R`.
+
+        1. Open a pull request for each branch.
+        2. Merge `feature/round-report` on GitHub.
+        3. The other pull request now says *This branch has conflicts*. Resolve it locally:
+
+            ```bash
+            git switch feature/units-in-names
+            git fetch origin
+            git merge origin/main          # CONFLICT (content): Merge conflict in R/summary.R
+            ```
+
+        4. Open `R/summary.R`. Between `<<<<<<< HEAD` and `=======` is your branch, between
+           `=======` and `>>>>>>> origin/main` what you merge in. Decide what the result should
+           be (often: both intentions), and delete the three marker lines.
+        5. Run the tests, then finish the merge and push:
+
+            ```bash
+            Rscript tests/run_tests.R
+            git add R/summary.R
+            git commit
+            git push
+            ```
+
+        6. The pull request has no conflicts any more: merge it.
+
+        Faster than expected? Create the conflict again on a new branch and let the agent resolve
+        it. Then review its result like any other diff.
+
+    ??? abstract "Part 3: Two agents at once"
+
+        Two agents in one folder overwrite each other's files and fight over the current branch.
+        A **worktree** is a second working folder of the same repository, on its own branch:
+        commits are shared, files are not.
+
+        ```bash
+        git switch main && git pull
+        git worktree add ../cbc-plt -b agent/thrombocytopenia
+        git worktree add ../cbc-plot -b agent/hgb-plot
+        git worktree list
+        ```
+
+        Open two terminals, start `claude` in `../cbc-plt` and in `../cbc-plot`, and give each its
+        task:
+
+        - *"Add a thrombocytopenia flag (platelets below 150 × 10⁹/L) with tests and a column in the
+          summary."*
+        - *"Add scripts/plot_hgb.R: haemoglobin over the visits, one line per patient, base R,
+          saved to results/hgb.png."*
+
+        While they work, approve their permission prompts. Then, for each branch: read the diff,
+        run the tests, push (`git push -u origin <branch>`), open a pull request and merge it.
+        Resolve a conflict if there is one. Clean up:
+
+        ```bash
+        git worktree remove ../cbc-plt
+        git worktree remove ../cbc-plot
+        ```
+
+    ??? abstract "Part 4: Tests as a gate"
+
+        The branch `agent/faster-summary` rewrites `summarise_patients()` *"shorter and faster"*.
+
+        1. Read its diff (on GitHub, or `git diff main agent/faster-summary`). **Would you merge
+           it?** Decide before the next step.
+        2. Switch to the branch and run the tests:
+
+            ```bash
+            git switch agent/faster-summary
+            Rscript tests/run_tests.R
+            Rscript scripts/report.R
+            ```
+
+        3. Read the failure: which requirement does the failing test describe? Find the line
+           that breaks it.
+        4. Ask the agent to fix the code **without changing the tests**, run them again, then
+           pull request and merge.
+
+        !!! success "Checkpoint"
+            You can explain the difference to Part 1: there the tests were green although the
+            change was wrong. Tests catch what they test; review checks the tests.
+
+    ??? abstract "Part 5 (optional): tests on every push"
+
+        A ready GitHub Actions workflow is in `ci/tests.yml`. Switch it on:
+
+        ```bash
+        git switch main && git pull
+        mkdir -p .github/workflows
+        cp ci/tests.yml .github/workflows/
+        git add .github
+        git commit -m "Run tests on GitHub"
+        git push
+        ```
+
+        Your token needs **Workflows: Read and write**. Under the *Actions* tab the run takes one
+        or two minutes; from now on every pull request shows a green ✓ or a red ✗ before you
+        merge.
 
     ### Materials
 
-    - *Shared exercise repository: to be added*
-    - *Slides: to be added*
+    - Slides: `Miracle-Winter-Academy/miracle-git-and-ai-assisted-coding/presentations/version_control_git_advanced.pptx`
+      in the [course materials repository](https://github.com/rse-cuni/training-materials/tree/main/Miracle-Winter-Academy/miracle-git-and-ai-assisted-coding/presentations)
+    - Exercise repository: [`miracle-git-advanced`](https://github.com/rse-cuni/training-materials/tree/main/Miracle-Winter-Academy/miracle-git-advanced)
+      (`cbc-report.bundle`)
 
 ## Connecting to GitHub safely
 
@@ -107,6 +272,11 @@ gets a **token**: a password that only works for **one repository** and **expire
    once; if you lose it, simply create a new one.
 
 ### 3. Connect your project
+
+!!! note "Advanced track"
+    Your project is `~/miracle-academy/cbc-report`, and the commands are in
+    [Get started](#get-started) of the Advanced tab. What follows about the token prompt applies
+    to you too.
 
 In the terminal, go to your project folder (replace the path with yours):
 
