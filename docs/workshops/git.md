@@ -299,11 +299,23 @@ git remote add origin https://github.com/<you>/miracle-academy.git
 git push -u origin main
 ```
 
-Git asks for your login. Use the **token instead of a password**:
+!!! warning "Do the first push yourself, in a terminal"
+    Run this first `git push` in a terminal window (Terminal, Git Bash, or the terminal in
+    Positron), **not** through the AI agent and not with `!` in Claude Code. Git has to ask you
+    for the token, and only a terminal can answer. Otherwise it stops with:
+
+    ```text
+    fatal: could not read Username for 'https://github.com/<you>/miracle-academy.git': Device not configured
+    ```
+
+    Once the token is stored (macOS, Windows), later pushes work from anywhere, the agent
+    included.
+
+Git asks for your login, naming the repository. Use the **token instead of a password**:
 
 ```text
-Username for 'https://github.com': <your GitHub username>
-Password for 'https://<you>@github.com': <paste the token>
+Username for 'https://github.com/<you>/miracle-academy.git': <your GitHub username>
+Password for 'https://<you>@github.com/<you>/miracle-academy.git': <paste the token>
 ```
 
 Nothing appears while you paste the token. That is on purpose; just press ++enter++.
