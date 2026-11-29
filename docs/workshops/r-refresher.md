@@ -9,7 +9,7 @@
 </div>
 
 A puzzle-based R refresher with a **personal AI tutor**. You solve one puzzle step by step in
-RStudio; the tutor, running in Claude Code next to your script, gives hints instead of answers
+RStudio or Positron; the tutor, running in Claude Code next to your script, gives hints instead of answers
 and checks your work, while the instructors lead the room. The goal is to bring everyone to the
 same R level before Tuesday, when you will be reading and checking R code that an AI agent writes.
 Understanding matters more than finishing.
@@ -20,7 +20,8 @@ Understanding matters more than finishing.
     at the end, and why?
 
 !!! info "Before this session"
-    [R, RStudio and the course R packages](../prerequisites/r-rstudio.md) installed,
+    [R, RStudio and the course R packages](../prerequisites/r-rstudio.md) installed (or
+    [Positron](../prerequisites/positron.md) instead of RStudio),
     [Git](../prerequisites/git.md) set up, and [Claude Code](../prerequisites/claude-tools.md)
     installed and logged in with your MIRACLE Academy team account.
 
@@ -45,11 +46,15 @@ Both tracks use the same project, `Miracle-Winter-Academy/miracle-r-refresher` i
     cp -r ~/training-materials/Miracle-Winter-Academy/miracle-r-refresher ~/miracle-academy/
     ```
 
-- [ ] **Open the project in RStudio:** *File → Open Project…* →
-    `~/miracle-academy/miracle-r-refresher/r_levelling_basics.Rproj`.
+- [ ] **Open the project** in the editor you prefer:
+    - **RStudio:** *File → Open Project…* →
+      `~/miracle-academy/miracle-r-refresher/r_levelling_basics.Rproj`;
+    - **Positron:** *File → Open Folder…* → `~/miracle-academy/miracle-r-refresher`, and
+      select the R interpreter (top right).
 - [ ] **Open `work/bulbs.R`.** This is where you write your code. Each step has a section with
     the names of the objects the check looks for.
-- [ ] **Start Claude Code** in the RStudio **Terminal** tab (not the Console). When it asks
+- [ ] **Start Claude Code** in the **Terminal** (RStudio: *Terminal* tab; Positron: *Terminal*
+    panel), not in the R Console. When it asks
     whether you trust the folder, answer yes.
 
     ```bash
@@ -92,7 +97,7 @@ Both tracks use the same project, `Miracle-Winter-Academy/miracle-r-refresher` i
     At the `bulbs_start` line, this only means step 1 is not written yet. Keep the line
     `bulbs_start <- bulbs` right after your step-1 code.
 
-??? question "The check disagrees with what I see in RStudio"
+??? question "The check disagrees with what I see in my editor"
     The check reads the file on disk. Save (++ctrl+s++ / ++cmd+s++) and type `check` again.
 
 ??? question "The check reports a timeout"
@@ -105,8 +110,9 @@ Both tracks use the same project, `Miracle-Winter-Academy/miracle-r-refresher` i
     bottom.
 
 ??? question "`claude` does nothing, or the tutor ignores the puzzle"
-    Check that you are in the RStudio **Terminal** tab and that RStudio has the
-    `r_levelling_basics.Rproj` project open: Claude Code must start *inside* the project folder
+    Check that you are in the **Terminal** (not the R Console) and that the editor has the project
+    open (RStudio: `r_levelling_basics.Rproj`; Positron: the `miracle-r-refresher` folder): Claude
+    Code must start *inside* the project folder
     to find the tutor's instructions. Then type `start basic` or `start advanced` again.
 
 === "Basic"
