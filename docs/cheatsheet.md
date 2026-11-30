@@ -81,7 +81,7 @@ Full step-by-step guide: [Connecting to GitHub safely](workshops/git.md#connecti
 | Step | What to do |
 |---|---|
 | 1 | github.com → **+** → *New repository* → `miracle-academy`, Private, empty |
-| 2 | Profile picture → *Settings* → *Developer settings* → *Fine-grained tokens* → *Generate new token*: **7 days**, *Only select repositories* → `miracle-academy`, **Contents: Read and write** (Advanced: also **Workflows: Read and write**) |
+| 2 | Profile picture → *Settings* → *Developer settings* → *Fine-grained tokens* → *Generate new token*: **7 days**, *Only select repositories* → `miracle-academy`; *Permissions* → **+ Add permissions** → **Contents**, then *Access* → **Read and write** (Advanced: also **Workflows**, Read and write) |
 | 3 | `git config --global credential.https://github.com.useHttpPath true` |
 | 4 | `git remote add origin https://github.com/<you>/miracle-academy.git` |
 | 5 | `git push -u origin main`. Username: your GitHub username, Password: **paste the token** |

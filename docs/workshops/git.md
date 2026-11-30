@@ -262,13 +262,20 @@ gets a **token**: a password that only works for **one repository** and **expire
    **Fine-grained tokens** → **Generate new token**.
 3. Fill in:
     - **Token name:** `miracle-academy`
-    - **Expiration:** 7 days
-    - **Repository access:** *Only select repositories* → choose `miracle-academy`
-    - **Permissions** → *Repository permissions* → **Contents:** *Read and write*
-      (*Metadata: Read-only* is added automatically). Leave everything else as it is.
-    - **Advanced track only:** also **Workflows:** *Read and write*, so you can push a GitHub
-      Actions workflow.
-4. Click **Generate token** and **copy** it (it starts with `github_pat_`). GitHub shows it only
+    - **Expiration:** change the preset 30 days to **7 days**.
+    - **Repository access:** choose **Only select repositories** (the preset *Public
+      repositories* is read-only and hides the repository permissions), then *Select
+      repositories* → `miracle-academy`.
+4. **Permissions:** a *Repositories* tab is now shown next to *Account*.
+    1. Click **+ Add permissions**, type `Contents` and tick it.
+    2. The new *Contents* row says **Access: Read-only**. Click it and choose
+       **Read and write**.
+    3. **Advanced track only:** add **Workflows** the same way, also **Read and write**, so you
+       can push a GitHub Actions workflow.
+
+    *Metadata: Read-only* appears by itself and is required. Add nothing else; the *Account* tab
+    stays empty.
+5. Click **Generate token** and **copy** it (it starts with `github_pat_`). GitHub shows it only
    once; if you lose it, simply create a new one.
 
 ### 3. Connect your project
