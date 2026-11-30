@@ -331,8 +331,11 @@ planning, test-driven development and code review.
         **Discussion:** for which of your own tasks would you switch it on, and for which off?
         You can turn it off again with `/plugin`.
 
+    #### Materials
+
+    - Exercise project: `Miracle-Winter-Academy/miracle-ai-assisted-coding-I-advanced/code` in the course materials repository
+    - Slides: `Miracle-Winter-Academy/miracle-ai-assisted-coding-I-advanced/ai_assisted_coding_I_advanced.pdf` in the course materials repository
+
 ## Materials
 
-- <span class="pill advanced">Advanced</span> Exercise project: `Miracle-Winter-Academy/miracle-ai-assisted-coding-I-advanced/code` in the course materials repository
-- <span class="pill advanced">Advanced</span> Slides: `Miracle-Winter-Academy/miracle-ai-assisted-coding-I-advanced/ai_assisted_coding_I_advanced.pdf` in the course materials repository
 - [Claude Code documentation](https://code.claude.com/docs)

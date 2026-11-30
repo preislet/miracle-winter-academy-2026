@@ -326,6 +326,11 @@ permissions and critical evaluation of results run through the whole session.
             author with the wrong year, a real title with someone else's PMID, or a paper that
             does not exist. One wrong PMID is enough to make every unchecked reference suspect.
 
+    #### Materials
+
+    - Practice folder: `Miracle-Winter-Academy/miracle-ai-assisted-science-basics/science-lab`
+    - Slides (AI-assisted science I and II): `Miracle-Winter-Academy/miracle-ai-assisted-science-basics/ai_assisted_science_basic.pdf`
+
 === "Advanced"
 
     ### Learning goals
@@ -342,8 +347,3 @@ permissions and critical evaluation of results run through the whole session.
     3. **Sandboxing and permissions:** configure allowed and denied actions, file system and network
        limits; discuss what is acceptable for sensitive data.
     4. **Critical evaluation:** reproduce the agent's result independently and compare.
-
-## Materials
-
-- <span class="pill basic">Basic</span> Practice folder: `Miracle-Winter-Academy/miracle-ai-assisted-science-basics/science-lab`
-- <span class="pill basic">Basic</span> Slides (AI-assisted science I and II): `Miracle-Winter-Academy/miracle-ai-assisted-science-basics/ai_assisted_science_basic.pdf`
