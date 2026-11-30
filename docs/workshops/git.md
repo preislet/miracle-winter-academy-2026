@@ -272,9 +272,8 @@ gets a **token**: a password that only works for **one repository** and **expire
        **Read and write**.
     3. **Advanced track only:** add **Workflows** the same way, also **Read and write**, so you
        can push a GitHub Actions workflow.
-
-    *Metadata: Read-only* appears by itself and is required. Add nothing else; the *Account* tab
-    stays empty.
+    4. *Metadata: Read-only* appears by itself and is required. Add nothing else; the *Account*
+       tab stays empty.
 5. Click **Generate token** and **copy** it (it starts with `github_pat_`). GitHub shows it only
    once; if you lose it, simply create a new one.
 
