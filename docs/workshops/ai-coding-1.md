@@ -199,18 +199,10 @@ planning, test-driven development and code review.
             - End with a 3-bullet summary of what you changed
             ```
 
-        **Optional, if you also use other agents:** keep the content in `AGENTS.md` and let
-        `CLAUDE.md` import it:
-
-        ```bash
-        mv CLAUDE.md AGENTS.md
-        echo "@AGENTS.md" > CLAUDE.md
-        ```
-
         Commit it. Instructions are part of the project; changes to them are reviewed like code:
 
         ```bash
-        git status                   # only CLAUDE.md (and AGENTS.md) should be new
+        git status                   # only CLAUDE.md should be new
         git add .
         git commit -m "Add instructions for coding agents"
         ```
