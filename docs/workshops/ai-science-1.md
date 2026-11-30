@@ -101,10 +101,11 @@ permissions and critical evaluation of results run through the whole session.
 
         ##### Get the practice folder
 
-        Replace `<course-materials>` with the folder where you cloned the course repository:
+        You cloned the course materials on Monday, in the [R refresher](r-refresher.md#get-started):
 
         ```bash
-        cp -r <course-materials>/Miracle-Winter-Academy/miracle-ai-assisted-science-basics/science-lab ~/miracle-academy/
+        cd ~/training-materials && git pull
+        cp -r ~/training-materials/Miracle-Winter-Academy/miracle-ai-assisted-science-basics/science-lab ~/miracle-academy/
         cd ~/miracle-academy/science-lab
         ls data
         ```
@@ -249,7 +250,7 @@ permissions and critical evaluation of results run through the whole session.
 
         ??? question "I changed the data file by accident"
             Copy it again from the course materials:
-            `cp <course-materials>/Miracle-Winter-Academy/miracle-ai-assisted-science-basics/science-lab/data/cbc_samples.csv data/`
+            `cp ~/training-materials/Miracle-Winter-Academy/miracle-ai-assisted-science-basics/science-lab/data/cbc_samples.csv data/`
 
     ??? abstract "Part 2: Literature search with an agent"
 

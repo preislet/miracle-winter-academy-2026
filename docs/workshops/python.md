@@ -118,14 +118,6 @@ programmer. The two tracks cover different topics:
         of scientific packages. Everything you need this week is already installed in the `miracle`
         environment, so you won't install anything yourself.
 
-        **conda, mamba, micromamba.** Three commands, one job:
-
-        - **`conda`**: what we use in this course (installed with Miniforge)
-        - **`mamba`**: the same commands, historically faster; also included in Miniforge
-        - **`micromamba`**: a small stand-alone version that AI agents often install themselves
-
-        If an agent types `mamba install …` or `micromamba create …`, read it as `conda`.
-
         **Versions matter.** The same code can give different results, or fail, with another package
         version. That's why a methods section lists software versions:
 
@@ -178,39 +170,9 @@ programmer. The two tracks cover different topics:
             conda list pandas
             ```
 
-        - [ ] **Read the recipe.** It's the `environment.yml` you downloaded before the course to
-            create the environment, probably still in your Downloads folder
-            ([download it again](../prerequisites/environment.yml) if not):
-
-            ```bash
-            cat ~/Downloads/environment.yml
-            ```
-
-            It has a name, a channel (where packages come from) and a list of dependencies. Anyone
-            with this file can recreate the same environment. This is your first piece of code
-            reading today.
-
-        - [ ] **Break it on purpose.** Leave the environment and try to use pandas:
-
-            ```bash
-            conda deactivate
-            python -c "import pandas"
-            ```
-
-            Your prompt is back to `(base)`, and you get
-            `ModuleNotFoundError: No module named 'pandas'`. Pandas *is* installed, just not in
-            `base`, whose interpreter is the one running now.
-
-        - [ ] **Go back in.**
-
-            ```bash
-            conda activate miracle
-            python -c "import pandas; print('pandas', pandas.__version__)"
-            ```
-
         !!! success "Checkpoint"
             Your prompt shows `(miracle)`, `which python` points into the `miracle` environment, and
-            the last command prints a pandas version.
+            `conda list pandas` shows a pandas version.
 
         **The same environment in Positron.** Positron doesn't use your terminal's activation; you
         pick the interpreter yourself, as in the [setup check](../prerequisites/positron.md#check-that-it-finds-r-and-python):
@@ -225,7 +187,7 @@ programmer. The two tracks cover different topics:
         | The agent wants to run… | Ask yourself |
         |---|---|
         | `conda install …` or `pip install …` (`pip` is Python's other install tool) | Into **which** environment? It should be `miracle`, never `base`. |
-        | `conda create …`, `micromamba create …` | Does the project really need a new environment? |
+        | `conda create …` | Does the project really need a new environment? |
         | a package name you have never heard of | Ask the agent what it is and why it's needed. Agents sometimes invent package names, and attackers register such names. |
 
         ##### Common problems
@@ -264,26 +226,6 @@ programmer. The two tracks cover different topics:
             Normal: Miniforge activates `base` in every new terminal. Run `conda activate miracle`
             before working on the course.
 
-        ##### Key terms
-
-        interpreter
-        : The program (`python`) that runs Python code.
-
-        package
-        : An installable unit of reusable code (`pandas`, `scanpy`), loaded with `import`.
-
-        module
-        : A single file of Python code; packages are made of modules.
-
-        environment
-        : A folder with its own interpreter and packages, switched on with `conda activate`.
-
-        channel
-        : Where conda downloads packages from; we use `conda-forge`.
-
-        `environment.yml`
-        : The recipe from which an environment can be recreated.
-
     ??? abstract "Part 2: Running your first scripts"
 
         ##### Get the files
@@ -291,11 +233,12 @@ programmer. The two tracks cover different topics:
         The scripts are in the course materials repository, in the folder
         `Miracle-Winter-Academy/miracle-python-essentials`. **Copy** that folder into your
         `~/miracle-academy` folder, so that the files the scripts create don't end up in the course
-        repository, then go into it. Replace `<course-materials>` with the folder where you cloned
-        the repository:
+        repository, then go into it. You cloned the repository on Monday, in the
+        [R refresher](r-refresher.md#get-started):
 
         ```bash
-        cp -r <course-materials>/Miracle-Winter-Academy/miracle-python-essentials ~/miracle-academy/
+        cd ~/training-materials && git pull
+        cp -r ~/training-materials/Miracle-Winter-Academy/miracle-python-essentials ~/miracle-academy/
         cd ~/miracle-academy/miracle-python-essentials
         ls
         ```
@@ -327,30 +270,6 @@ programmer. The two tracks cover different topics:
         The second line shows **which interpreter ran the script**. It should point into the
         `miracle` environment, just like `which python` in Part 1. (On Windows the path looks like
         `C:\Users\…\miniforge3\envs\miracle\python.exe`.)
-
-        ##### The folder you're in matters
-
-        Go to your home folder and try the same command:
-
-        ```bash
-        cd ~
-        python hello.py
-        ```
-
-        ```text
-        …python: can't open file '…hello.py': [Errno 2] No such file or directory
-        ```
-
-        Python looks for `hello.py` in the folder you are **in**, not where the file lives. Go back
-        and it works again:
-
-        ```bash
-        cd ~/miracle-academy/miracle-python-essentials
-        python hello.py
-        ```
-
-        Agents make this mistake too. When an agent's command fails with `can't open file`, check
-        which folder it ran in.
 
         ##### Run a real script
 
@@ -579,7 +498,7 @@ programmer. The two tracks cover different topics:
             Restore the original from the course materials:
 
             ```bash
-            cp <course-materials>/Miracle-Winter-Academy/miracle-python-essentials/data/cbc_samples.csv data/
+            cp ~/training-materials/Miracle-Winter-Academy/miracle-python-essentials/data/cbc_samples.csv data/
             ```
 
             This is why, in the afternoon, the agent gets the rule *never modify raw data*.

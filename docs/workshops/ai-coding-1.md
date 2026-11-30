@@ -107,10 +107,11 @@ planning, test-driven development and code review.
         The project is in the course materials repository, in
         `Miracle-Winter-Academy/miracle-ai-assisted-coding-I-advanced/code`. Copy it into
         `~/miracle-academy` under the name `cbc-toolkit` and make it its own git repository.
-        Replace `<course-materials>` with the folder where you cloned the repository:
+        You cloned the course materials on Monday, in the [R refresher](r-refresher.md#get-started):
 
         ```bash
-        cp -r <course-materials>/Miracle-Winter-Academy/miracle-ai-assisted-coding-I-advanced/code ~/miracle-academy/cbc-toolkit
+        cd ~/training-materials && git pull
+        cp -r ~/training-materials/Miracle-Winter-Academy/miracle-ai-assisted-coding-I-advanced/code ~/miracle-academy/cbc-toolkit
         cd ~/miracle-academy/cbc-toolkit
         git init
         git add .
