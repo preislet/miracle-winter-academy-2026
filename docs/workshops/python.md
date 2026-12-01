@@ -684,7 +684,7 @@ programmer. The two tracks cover different topics:
 
     - Notebooks: `Miracle-Winter-Academy/miracle-python-singlecell` in the
       [course materials repository](https://github.com/rse-cuni/training-materials/tree/main/Miracle-Winter-Academy/miracle-python-singlecell)
-      (`*_solution.ipynb` are the solved versions)
+      (the folder `solutions/` has the solved versions)
 
 ## Further reading
 
