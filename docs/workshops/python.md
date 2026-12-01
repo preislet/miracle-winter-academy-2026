@@ -544,8 +544,9 @@ programmer. The two tracks cover different topics:
     4. **From Python to R** (optional). The result in R with zellkonverter.
 
     A personal **AI tutor** runs next to the notebooks: ask it for a hint, or for the solution
-    of a TODO, which it explains line by line with links to the documentation. It also
-    explains error messages.
+    of a TODO, which it explains line by line with links to the documentation. If you want, it
+    writes the solution into your notebook; it always asks first. It also explains error
+    messages.
 
     #### Get started
 
