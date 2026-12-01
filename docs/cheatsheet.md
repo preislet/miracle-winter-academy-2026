@@ -1,5 +1,5 @@
 ---
-description: Terminal, Git, GitHub, Conda, Python, R and Claude Code commands used during the MIRACLE Winter Academy 2026.
+description: Terminal, Git, GitHub, Conda, Python, AnnData/Scanpy, R and Claude Code commands used during the MIRACLE Winter Academy 2026.
 ---
 
 # Cheat sheet
@@ -120,6 +120,88 @@ On Windows, run these in **Git Bash** (after `conda init bash`, see [Python and 
 !!! tip "Reading a traceback"
     Read Python errors **from the bottom up**. The last line says *what* went wrong; the lines
     above say *where*. Look for the first line that points to your own file.
+
+## AnnData and Scanpy
+
+```python
+import anndata as ad
+import numpy as np
+import pandas as pd
+import scanpy as sc
+```
+
+### The AnnData object
+
+| AnnData | What it holds | In R (`SingleCellExperiment`) |
+|---|---|---|
+| `adata.X` | main matrix, **cells x genes** (often sparse) | `assay(sce)`, but **genes x cells** |
+| `adata.obs` | data frame, one row per cell | `colData(sce)` |
+| `adata.var` | data frame, one row per gene | `rowData(sce)` |
+| `adata.layers["counts"]` | more matrices of the same shape | `assay(sce, "counts")` |
+| `adata.obsm["X_umap"]` | per-cell embeddings (PCA, UMAP, scVI) | `reducedDim(sce, "UMAP")` |
+| `adata.obsp["connectivities"]` | cell x cell graphs (neighbours) | no direct equivalent |
+| `adata.uns` | anything else: colours, parameters, results | `metadata(sce)` |
+| `adata.raw` | a frozen copy of all genes (e.g. before HVG subsetting) | no direct equivalent |
+
+### Look and select
+
+| Code | What it does |
+|---|---|
+| `adata` | Summary: size and the keys of every slot |
+| `adata.shape`, `adata.n_obs`, `adata.n_vars` | Cells x genes / number of cells / number of genes |
+| `adata.obs_names`, `adata.var_names` | Cell barcodes / gene symbols |
+| `adata.obs.head()`, `adata.obs["leiden"].value_counts()` | First rows of the cell table / cells per cluster |
+| `adata[:100]`, `adata[:, ["CD3E", "LYZ"]]` | First 100 cells / two genes (cells, genes) |
+| `adata[adata.obs["n_genes_by_counts"] > 200]` | Cells that pass a condition |
+| `sub = adata[mask].copy()` | Keep a subset to work on: **always `.copy()`**, a subset is only a view |
+| `adata[:5, "CD3E"].X.toarray()` | Values as a normal (dense) array |
+| `np.asarray(adata.X.sum(axis=1)).ravel()` | Per-cell sums of a sparse matrix (`axis=0`: per gene) |
+| `sc.get.obs_df(adata, keys=["CD3E", "leiden"])` | Genes and obs columns as one data frame |
+| `adata.var_names_make_unique()` | Fix duplicated gene symbols |
+| `ad.concat({"a": a, "b": b}, label="batch", index_unique="-")` | Stack two datasets, recording where each cell came from |
+| `adata.write_h5ad("x.h5ad")`, `sc.read_h5ad("x.h5ad")` | Save / load everything in one file |
+| `sc.read_10x_mtx(folder)`, `sc.read_10x_h5(file)` | Read 10x Genomics output |
+
+### A standard workflow
+
+| Step | Code |
+|---|---|
+| Keep raw counts | `adata.layers["counts"] = adata.X.copy()` |
+| QC metrics | `adata.var["mt"] = adata.var_names.str.startswith("MT-")` (mouse: `"mt-"`), then `sc.pp.calculate_qc_metrics(adata, qc_vars=["mt"], percent_top=None, log1p=False, inplace=True)` |
+| Look at QC | `sc.pl.violin(adata, ["n_genes_by_counts", "total_counts", "pct_counts_mt"], multi_panel=True)` |
+| Filter | `sc.pp.filter_cells(adata, min_genes=200)`, `sc.pp.filter_genes(adata, min_cells=3)`, or a mask + `.copy()` |
+| Normalise | `sc.pp.normalize_total(adata, target_sum=1e4)` then `sc.pp.log1p(adata)` |
+| Variable genes | `sc.pp.highly_variable_genes(adata, n_top_genes=2000)` (two batches: `batch_key="batch"`) |
+| PCA | `sc.tl.pca(adata, n_comps=50)`, then `sc.pl.pca_variance_ratio(adata, log=True)` |
+| Neighbour graph | `sc.pp.neighbors(adata, n_neighbors=15, n_pcs=10)` (scVI: `use_rep="X_scVI"`) |
+| UMAP | `sc.tl.umap(adata)`, `sc.pl.umap(adata, color=["leiden", "CD3E"])` |
+| Clusters | `sc.tl.leiden(adata, resolution=0.5, flavor="igraph", n_iterations=2)` |
+| Marker genes | `sc.tl.rank_genes_groups(adata, "leiden", method="wilcoxon")`, `sc.get.rank_genes_groups_df(adata, group="0")` |
+| Check markers | `sc.pl.dotplot(adata, {"T cells": ["CD3E"], "B cells": ["MS4A1"]}, groupby="leiden")` |
+| Annotate | `adata.obs["cell_type"] = adata.obs["leiden"].map({"0": "T cells", ...}).astype("category")` |
+| Compare two labelings | `pd.crosstab(adata.obs["leiden"], adata.obs["cell_type"])` (like `table()` in R) |
+
+### scvi-tools (Advanced)
+
+| Code | What it does |
+|---|---|
+| `import scvi; scvi.settings.seed = 0` | Load scvi-tools, make training reproducible |
+| `scvi.model.SCVI.setup_anndata(adata, layer="counts", batch_key="batch")` | Tell scVI where the **raw counts** and the batch are |
+| `model = scvi.model.SCVI(adata, n_latent=10)` | Create the model |
+| `model.train(max_epochs=200, accelerator="cpu")` | Train (minutes on a laptop CPU) |
+| `model.save("models/scvi", overwrite=True)`, `scvi.model.SCVI.load("models/scvi", adata=adata)` | Save / reload, so you train only once |
+| `adata.obsm["X_scVI"] = model.get_latent_representation()` | The integrated latent space: use it for neighbours and UMAP |
+
+!!! warning "Traps in single-cell Python"
+    - **Orientation:** Python is cells x genes, R/Bioconductor genes x cells.
+    - **Views:** `adata[mask]` is a view of the original; add `.copy()` before you change it.
+    - **Counts are overwritten:** after `normalize_total`/`log1p`, `.X` is no longer raw counts.
+      Keep them in `layers["counts"]` first; scVI needs them.
+    - **Units:** `pct_counts_mt` is a percentage (5 means 5 %), not a fraction.
+    - **Labels are text:** Leiden clusters are `"0"`, `"1"`, ... (categories), not numbers.
+    - **Thresholds belong to a dataset:** QC values from one chemistry or tissue can throw away
+      good cells in another. Look at the violins of every batch.
+    - **Converting to R loses parts:** check what arrived (`.uns` is often dropped).
 
 ## R, RStudio and Positron
 

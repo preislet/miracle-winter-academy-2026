@@ -685,6 +685,7 @@ programmer. The two tracks cover different topics:
     - Notebooks: `Miracle-Winter-Academy/miracle-python-singlecell` in the
       [course materials repository](https://github.com/rse-cuni/training-materials/tree/main/Miracle-Winter-Academy/miracle-python-singlecell)
       (the folder `solutions/` has the solved versions)
+    - [Cheat sheet: AnnData and Scanpy](../cheatsheet.md#anndata-and-scanpy): the commands of all four parts on one page
 
 ## Further reading
 
