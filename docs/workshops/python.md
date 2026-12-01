@@ -543,8 +543,9 @@ programmer. The two tracks cover different topics:
        it, and check for over-correction.
     4. **From Python to R** (optional). The result in R with zellkonverter.
 
-    A personal **AI tutor** runs next to the notebooks, as in the R refresher: it gives hints
-    instead of answers and explains error messages.
+    A personal **AI tutor** runs next to the notebooks: ask it for a hint, or for the solution
+    of a TODO, which it explains line by line with links to the documentation. It also
+    explains error messages.
 
     #### Get started
 
@@ -581,8 +582,8 @@ programmer. The two tracks cover different topics:
         start
         ```
 
-        It finds the notebook you are working on and tells you where you are. Ask it for a hint
-        at any time. It reads your **saved** notebook, so save often (++ctrl+s++ / ++cmd+s++).
+        It finds the notebook you are working on and tells you where you are. Ask it for a hint,
+        a solution with an explanation, or anything else at any time. It reads your **saved** notebook, so save often (++ctrl+s++ / ++cmd+s++).
 
     ??? abstract "Part 1: The AnnData object"
 
