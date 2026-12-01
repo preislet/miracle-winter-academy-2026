@@ -232,15 +232,16 @@ literature databases.
 
     We continue in `science-lab` from [AI-assisted science I](ai-science-1.md).
 
-    1. **Skills** (~30 min). Read a real skill from the plugin, then write your own from
-       `targets.md` and run it on hereditary spherocytosis.
+    1. **Write your own skill** (~30 min). Read a real skill from the plugin, then write your own
+       from `targets.md` and run it on hereditary spherocytosis.
     2. **RAG** (~10 min, slides). How a knowledge base over documents works, and when you don't
        need one.
-    3. **Your knowledge base** (~35 min). Index seven example papers and your own PDFs locally,
-       ask questions, check the cited pages.
-    4. **Papers, data and literature together** (~15 min). Check what your papers say against
-       the databases from the morning.
-    5. **Risks** (~10 min). What leaves your computer, and what a server or a PDF can make the
+    3. **Your papers** (~30 min). Index seven example papers and your own PDFs locally, ask
+       questions, check the cited pages.
+    4. **Papers + databases** (~10 min). Check what your papers say against the databases from
+       the morning.
+    5. **Claude Science** (~10 min, live demo). Today's pieces in one workbench.
+    6. **Risks** (~10 min). What leaves your computer, and what a server or a PDF can make the
        agent do.
 
     #### Get started
@@ -249,18 +250,34 @@ literature databases.
     cd ~/miracle-academy/science-lab
     conda activate miracle
     claude mcp list          # pubmed and the plugin's servers from the morning
-    node --version           # needed in Part 3: v22.23 or newer
+    node --version           # v22.23 or newer, installed in session I
     ```
 
-    If `node` is missing or older, install it into the course environment now (about 1 minute):
+    No Node yet? See *Get started* in [AI-assisted science I](ai-science-1.md), Advanced tab.
 
-    ```bash
-    conda install -n miracle -c conda-forge "nodejs>=24.22" -y
-    conda deactivate && conda activate miracle
-    node --version
-    ```
+    ??? info "Notes from the slides"
 
-    ??? abstract "Part 1: Skills"
+        **RAG (retrieval-augmented generation)**: find the right pieces first, then answer from
+        them. *Once, when you ingest:* PDFs → chunks (about a paragraph) → embeddings (numbers
+        for meaning) → an index on disk. *Every question:* the agent's query → search (meaning
+        and keywords) → the top chunks with file and page → an answer that cites `file:page`.
+
+        | Search | Finds | Misses |
+        |---|---|---|
+        | Keywords | αLELY, PKLR, NCT03548220, exactly | "red cell" when the text says "erythrocyte" |
+        | Meaning (embeddings) | the idea in other words | sometimes a gene symbol or an ID |
+        | Hybrid (mcp-local-rag) | both, then ranked | what the search never retrieves |
+
+        A handful of papers needs no index: the agent can read them whole. An index pays off
+        with hundreds of documents, a collection you come back to, or less room in the context.
+        **Retrieval decides what the model sees**: what is not retrieved, the answer cannot use.
+
+        **Skill, MCP or `CLAUDE.md`?** Querying a database or your papers: MCP. Knowing the
+        order of steps and what to do when a search finds nothing: a skill. Rules for every
+        task (cite only what was retrieved, `data/` is read-only): `CLAUDE.md`. General
+        knowledge: neither.
+
+    ??? abstract "Part 1: Write your own skill"
 
         ##### Read a real one
 
@@ -305,7 +322,7 @@ literature databases.
         - [ ] Are SLC4A1, SPTB, ANK1, SPTA1 and EPB42 there? Are there drugs, and if not, does
               it say so instead of inventing one?
 
-    ??? abstract "Part 2: A knowledge base from your papers"
+    ??? abstract "Part 2: Your papers"
 
         `papers/` holds seven open-access papers on inherited haemolytic anaemia
         (`papers/SOURCES.md`). Copy **your own PDFs** there too, if you have some you may share
@@ -351,8 +368,8 @@ literature databases.
         > Ingest all PDFs in papers/ into the local knowledge base. Then list the files with
         > their number of chunks.
 
-        The first run downloads the embedding model (about 90 MB, once) and takes a minute or
-        two.
+        The first run downloads the embedding model (about 90 MB, once) and takes up to two
+        minutes. The seven papers give about 1,360 chunks.
 
         ##### Ask, and check the page
 
@@ -385,7 +402,7 @@ literature databases.
             `answers.md` with four answers, each with `file:page`, and two of them checked
             in the PDF.
 
-    ??? abstract "Part 3: Papers, data and literature together"
+    ??? abstract "Part 3: Papers + databases"
 
         Your papers are a snapshot. The databases are current.
 
@@ -398,7 +415,36 @@ literature databases.
         - [ ] The NCT numbers come from the paper (with the page), not from memory
         - [ ] Open one trial at `https://clinicaltrials.gov/study/<NCT>` and compare
 
-    ??? abstract "Part 4: Risks"
+    ??? abstract "Part 4: Claude Science (live demo)"
+
+        **Claude Science** is Anthropic's workbench for scientists, in beta (macOS and Linux;
+        Pro, Max, Team and Enterprise plans). It runs the same Claude models; what it adds is
+        what you built by hand today:
+
+        | Today, by hand | In Claude Science |
+        |---|---|
+        | MCP servers, added one by one | 60+ curated skills and connectors, already set up |
+        | A plugin with six skills | ready toolkits: genomics, single-cell, proteomics, structural biology, chemistry |
+        | You open the page and check | a reviewer agent flags wrong citations, numbers it cannot trace, figures that don't match the code |
+        | Code here, figures somewhere else | figures and manuscripts next to the code that made them |
+
+        We run it on the projector, locally on a laptop, with the morning's question:
+
+        > For pyruvate kinase deficiency: top genes in Open Targets, drugs in ChEMBL, trials in
+        > ClinicalTrials.gov. Every row with its ID, and a figure of the gene scores.
+
+        Watch for:
+
+        - [ ] **Where it runs**: files and compute stay on the laptop; what the model reads still
+              goes to the provider
+        - [ ] **What it calls**: which connectors, which disease ID; did it ask which entry?
+        - [ ] **What the reviewer flags**, and what it doesn't: the empty ChEMBL answer, the
+              scores
+
+        At Charles University, Claude Science also runs on the Chimera cluster: *JupyterLab →
+        Agentic Platforms*.
+
+    ??? abstract "Part 5: Risks"
 
         Look at what you connected today, and answer for each: **what leaves my computer, and
         what can it make the agent do?**
@@ -409,6 +455,7 @@ literature databases.
         | mcp-local-rag | nothing by design: it runs locally (the model is downloaded once) | the text of every chunk it returns |
         | Your PDFs | every chunk the agent reads, to the model provider | text inside a PDF, even white on white |
         | `.mcp.json`, plugins | – | they start programs on your computer, as you |
+        | Claude Science, local | what the model reads, to the provider; files and compute stay on your computer | what its connectors return, what it reads |
 
         Discuss with your neighbour: would you put a manuscript under review into `papers/`?
         Patient letters? What would you change in `.claude/settings.json`?
@@ -416,8 +463,8 @@ literature databases.
     #### Common problems
 
     ??? question "`npx: command not found`, or Node is too old"
-        Install Node into the course environment (see *Get started*), then `conda deactivate &&
-        conda activate miracle` and start `claude` from that terminal. Claude Code starts the
+        Install Node into the course environment (*Get started* of session I), then `conda
+        deactivate && conda activate miracle` and start `claude` from that terminal. Claude Code starts the
         server with the environment of the terminal it was started from.
 
     ??? question "`local-rag` shows *failed* in `/mcp`"
@@ -438,6 +485,15 @@ literature databases.
         the description doesn't match your words: ask Claude to rewrite it as "Use when …".
 
     #### Materials
+
+    - Practice folder: `Miracle-Winter-Academy/miracle-ai-assisted-science-advanced/science-lab`
+    - Slides: `Miracle-Winter-Academy/miracle-ai-assisted-science-advanced/ai_assisted_science_advanced.pdf`
+    - [mcp-local-rag](https://github.com/shinpr/mcp-local-rag) (MIT licence)
+    - [Claude Science](https://www.anthropic.com/news/claude-science-ai-workbench)
+    - [Claude Code: skills](https://code.claude.com/docs/en/skills) and
+      [MCP](https://code.claude.com/docs/en/mcp)
+
+## Materials
 
     - Practice folder: `Miracle-Winter-Academy/miracle-ai-assisted-science-advanced/science-lab`
     - Slides: `Miracle-Winter-Academy/miracle-ai-assisted-science-advanced/ai_assisted_science_advanced.pdf`

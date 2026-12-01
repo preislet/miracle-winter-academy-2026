@@ -351,8 +351,9 @@ permissions and critical evaluation of results run through the whole session.
     2. **Memory or a tool** (~20 min). References from memory, then the same question with PubMed.
     3. **MCP properly** (~15 min, slides). Client and server, local and remote, scopes, trust,
        context cost.
-    4. **Claude for Life Sciences** (~35 min). The bio-research plugin: Open Targets, ChEMBL and
-       ClinicalTrials.gov in one question, from a gene to a drug to its trials.
+    4. **Claude for Life Sciences** (~35 min). The bio-research plugin: its servers, what a skill
+       is, and Open Targets, ChEMBL and ClinicalTrials.gov in one question, from a gene to a drug
+       to its trials.
 
     #### Get started
 
@@ -366,8 +367,50 @@ permissions and critical evaluation of results run through the whole session.
     ls -a
     ```
 
+    **Node.js, right away.** The knowledge base in session II needs Node 22.23 or newer. Check,
+    and install it into the course environment if it is missing or older (about a minute), so it
+    is done:
+
+    ```bash
+    node --version
+    conda install -n miracle -c conda-forge "nodejs>=24.22" -y
+    conda deactivate && conda activate miracle
+    node --version
+    ```
+
     Open `CLAUDE.md` and `.claude/settings.json` and read them: rules for every task in this
     folder, and what Claude may never do here. Then start `claude`.
+
+    ??? info "Notes from the slides"
+
+        **MCP (Model Context Protocol)** is an open standard between AI applications (clients,
+        here Claude Code) and servers that offer **tools** (functions the agent calls),
+        **resources** (data the client reads) and **prompts** (ready-made requests). One standard
+        instead of a separate integration for every pair: a database or tool written as an MCP
+        server once works in every agent. The model decides which tool to call; `/mcp` only
+        manages connections.
+
+        **Where a server runs.** Remote (a URL, `--transport http`): runs at the provider,
+        nothing to install. Local (a command, stdio): runs on your computer, with your rights.
+
+        | Scope | Who gets it | Stored in | Today |
+        |---|---|---|---|
+        | local (default) | you, in this folder | `~/.claude.json` | PubMed |
+        | project | everyone with the project; Claude asks first | `.mcp.json`, commit it | knowledge base |
+        | user | you, in all your projects | `~/.claude.json` | – |
+        | plugin | wherever the plugin is enabled | the plugin's `.mcp.json` | bio-research |
+
+        **A server is something you let in.** Your queries go to whoever runs it; what it
+        returns lands in the context and can steer the agent (prompt injection); a local server
+        runs as you, and `npx -y` runs the newest version unless you pin it. Tool definitions
+        also take room in the context of every request: `/context` shows how much.
+
+        **A skill** is a folder with `SKILL.md`: instructions, plus files the agent reads
+        (`references/`) or runs (`scripts/`). Only the name and description are always loaded;
+        the full `SKILL.md` loads when a request matches the description; the other files only
+        when a step needs them. A skill is an instruction, not a capability: it tells the agent
+        how to use the tools it already has. Project skills live in `.claude/skills/`, personal
+        ones in `~/.claude/skills/`.
 
     ??? abstract "Part 1: Safety in ten minutes"
 
@@ -504,6 +547,11 @@ permissions and critical evaluation of results run through the whole session.
             claims you checked at the source.
 
     #### Common problems
+
+    ??? question "`node --version` still shows an old version"
+        Another Node (e.g. from Homebrew or an installer) comes first in your `PATH`. Run
+        `conda deactivate && conda activate miracle` and check `which node`: it should point into
+        the `miracle` environment. Node 25 from Homebrew works too.
 
     ??? question "`claude plugin marketplace add` fails"
         Check the network, then try again. Still failing: follow on the projector or with your
