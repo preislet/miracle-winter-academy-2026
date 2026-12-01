@@ -495,12 +495,4 @@ literature databases.
 
 ## Materials
 
-    - Practice folder: `Miracle-Winter-Academy/miracle-ai-assisted-science-advanced/science-lab`
-    - Slides: `Miracle-Winter-Academy/miracle-ai-assisted-science-advanced/ai_assisted_science_advanced.pdf`
-    - [mcp-local-rag](https://github.com/shinpr/mcp-local-rag) (MIT licence)
-    - [Claude Code: skills](https://code.claude.com/docs/en/skills) and
-      [MCP](https://code.claude.com/docs/en/mcp)
-
-## Materials
-
 - [Model Context Protocol](https://modelcontextprotocol.io/)
