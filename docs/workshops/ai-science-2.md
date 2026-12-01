@@ -146,13 +146,13 @@ literature databases.
 
         ##### Install the skill creator
 
-        `skill-creator` is a skill for writing skills. Install it inside Claude:
+        `skill-creator` is a skill for writing skills. Leave Claude with `/exit`, install it and
+        start `claude` again so it loads:
 
-        ```text
-        /plugin install skill-creator@claude-plugins-official
+        ```bash
+        claude plugin install skill-creator
+        claude
         ```
-
-        Leave Claude with `/exit` and start `claude` again so the plugin loads.
 
         ##### Create the skill
 
