@@ -8,8 +8,6 @@
 :material-human-male-board: Jan Stuchlý, Tomáš Preisler, Luděk Svoboda, Sára Veselá
 </div>
 
-!!! abstract "Draft, to be confirmed by instructors"
-
 Everything else in the week depends on a working laptop setup. In this session we fix whatever
 did not install cleanly, learn just enough terminal to feel at home, and set up the AI coding
 agent so that it is **safe by default**.

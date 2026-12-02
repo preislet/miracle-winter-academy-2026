@@ -8,8 +8,6 @@
 :material-human-male-board: <span class="pill basic">Basic</span> Luděk Svoboda, Jan Stuchlý &nbsp;&nbsp; <span class="pill advanced">Advanced</span> Tomáš Preisler, Sára Veselá
 </div>
 
-!!! abstract "Draft, to be confirmed by instructors"
-
 A hands-on project session that builds on [AI-assisted coding I](ai-coding-1.md). You direct the
 agent on a real task and use Git to keep control of every change.
 

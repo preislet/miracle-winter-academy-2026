@@ -28,7 +28,3 @@ Each workshop page has a tab per track, and the tab you pick is remembered acros
 
 Every session builds on the previous one. Git comes first because it is the safety net for all
 AI-assisted work that follows: **commit → let the agent work → read the diff → keep or revert.**
-
-!!! note "Draft content"
-    The workshop descriptions are drafts based on the programme and will be refined by
-    the instructors. Materials (slides, repositories, data) will be linked on each page.

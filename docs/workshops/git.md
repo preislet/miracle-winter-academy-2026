@@ -8,8 +8,6 @@
 :material-human-male-board: <span class="pill basic">Basic</span> Luděk Svoboda, Sára Veselá &nbsp;&nbsp; <span class="pill advanced">Advanced</span> Tomáš Preisler, Jan Stuchlý
 </div>
 
-!!! abstract "Draft, to be confirmed by instructors"
-
 When an AI agent edits your code, you need to see *exactly* what it changed and be able to undo
 it. Git gives you that. This session builds the **review loop** used for the rest of the week:
 

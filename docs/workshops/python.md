@@ -8,8 +8,6 @@
 :material-human-male-board: <span class="pill basic">Basic</span> Sára Veselá, Luděk Svoboda &nbsp;&nbsp; <span class="pill advanced">Advanced</span> Jan Stuchlý, Tomáš Preisler
 </div>
 
-!!! abstract "Draft, to be confirmed by instructors"
-
 AI agents write a lot of Python, especially for single-cell analysis, whether or not you know the
 language. This session is about **reading and supervising** Python code, not becoming a Python
 programmer. The two tracks cover different topics:

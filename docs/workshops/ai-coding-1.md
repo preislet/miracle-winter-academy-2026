@@ -8,8 +8,6 @@
 :material-human-male-board: <span class="pill basic">Basic</span> Luděk Svoboda, Jan Stuchlý &nbsp;&nbsp; <span class="pill advanced">Advanced</span> Sára Veselá, Tomáš Preisler
 </div>
 
-!!! abstract "Draft, to be confirmed by instructors"
-
 How to work with an AI coding agent: what it is, how it works and how to give it the right
 context. The Advanced track also uses **project instruction files**
 (`AGENTS.md`, `CLAUDE.md`) and **plugins** such as

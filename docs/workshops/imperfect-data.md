@@ -8,8 +8,6 @@
 :material-human-male-board: John Jacobs, Costa Bachas
 </div>
 
-!!! abstract "Draft, to be confirmed by instructors"
-
 Real clinical datasets are messy: inconsistent coding, typos, duplicated patients and missing
 values. In this practical you curate synthetic, deliberately uncurated leukaemia datasets, impute
 missing values and see how these choices change the statistical results. It follows the morning
