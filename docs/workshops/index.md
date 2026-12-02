@@ -1,6 +1,6 @@
 # Workshops
 
-The hands-on part of the academy. Two workshops are for **all participants**. All the others run in
+The hands-on part of the academy. Three workshops are for **all participants**. All the others run in
 two parallel rooms: <span class="pill basic">Basic</span> and <span class="pill advanced">Advanced</span>.
 Each workshop page has a tab per track, and the tab you pick is remembered across pages.
 
@@ -15,7 +15,7 @@ Each workshop page has a tab per track, and the tab you pick is remembered acros
 | Wed 2 Dec | 09:00–10:30 | [AI-assisted science I](ai-science-1.md) | <span class="pill basic">Basic</span> <span class="pill advanced">Advanced</span> |
 | Wed 2 Dec | 10:50–12:30 | [AI-assisted science II](ai-science-2.md) | <span class="pill basic">Basic</span> <span class="pill advanced">Advanced</span> |
 | Thu 3 Dec | 10:20–12:20 | [Working with imperfect data](imperfect-data.md) | <span class="pill all">All</span> |
-| Thu 3 Dec | 15:10–17:00 | [Single-cell practical](single-cell.md) | <span class="pill basic">Basic</span> <span class="pill advanced">Advanced</span> |
+| Thu 3 Dec | 15:10–17:00 | [Single-cell practical](single-cell.md) | <span class="pill all">All</span> |
 
 ## How the week fits together
 

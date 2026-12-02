@@ -84,8 +84,7 @@ and add the calendar *by URL*.
     | 12:20–13:20 | <span class="break">Lunch</span> | | |
     | 13:20–14:50 | **Computational analysis of single-cell and flow data**<br>Single-cell and flow cytometry data: acquisition, preprocessing and modelling of cell populations with Gaussian mixtures. | <span class="pill lecture">Lecture</span> | Costa Bachas |
     | 14:50–15:10 | <span class="break">Coffee break</span> | | |
-    | 15:10–17:00 | **[Single-cell practical](workshops/single-cell.md#basic)** | <span class="pill basic">Basic</span> | |
-    | 15:10–17:00 | **[Single-cell practical](workshops/single-cell.md#advanced)** | <span class="pill advanced">Advanced</span> | |
+    | 15:10–17:00 | **[Single-cell practical](workshops/single-cell.md)** | <span class="pill all">All</span> | |
 
 ## Lecture abstracts
 
@@ -117,6 +116,7 @@ and add the calendar *by URL*.
 **Selected topics from statistics**
 : *Jan Stuchlý* · Thu 09:00
 : Probability and statistical reasoning in data analysis; worked examples in R.
+: Materials: the data and the R commands from the slides, [`miracle-statistics`](https://github.com/rse-cuni/training-materials/tree/main/Miracle-Winter-Academy/miracle-statistics) in the course materials repository.
 
 **Computational analysis of single-cell and flow data**
 : *Costa Bachas* · Thu 13:20
