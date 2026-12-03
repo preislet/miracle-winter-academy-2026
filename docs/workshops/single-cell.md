@@ -108,5 +108,6 @@ diff → keep or revert.** Ask the agent to justify its choices, and check them 
 ## Materials
 
 - Slides: [`Single_cell_practical_CyTOF_data_JS.pdf`](https://github.com/rse-cuni/training-materials/blob/main/Miracle-Winter-Academy/miracle-single-cell-practical/slides/Single_cell_practical_CyTOF_data_JS.pdf)
+- Slides after the practical (extended): [`Single_cell_practical_CyTOF_data_extended_JS.pdf`](https://github.com/rse-cuni/training-materials/blob/main/Miracle-Winter-Academy/miracle-single-cell-practical/slides/after_the_practical/Single_cell_practical_CyTOF_data_extended_JS.pdf)
 - Data and README: [`miracle-single-cell-practical`](https://github.com/rse-cuni/training-materials/tree/main/Miracle-Winter-Academy/miracle-single-cell-practical)
   in the course materials repository
