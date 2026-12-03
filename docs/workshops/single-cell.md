@@ -101,7 +101,9 @@ diff → keep or revert.** Ask the agent to justify its choices, and check them 
    from the markers.
 5. **Compare the tissues:** what differs between bone marrow, peripheral blood and buffy coat,
    and what could be an effect of enrichment or of the instrument?
-6. **Report:** figures, the share of each population per sample, and a short methods paragraph.
+6. **Find the patients:** tell healthy donors from patients (if there are any) and suggest a
+   diagnosis.
+7. **Report:** figures, the share of each population per sample, and a short methods paragraph.
 
 ## Materials
 
