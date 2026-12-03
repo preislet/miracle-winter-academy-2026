@@ -31,3 +31,10 @@ lecture *Selected topics from statistics*.
 4. **Imputation:** compare complete-case analysis with simple and model-based imputation.
 5. **Statistics in practice:** run the same analysis on the different versions of the data and
    discuss how much the conclusions change.
+
+## Materials
+
+- Synthetic dataset: [`synthetic patients07a.xlsx`](https://github.com/rse-cuni/training-materials/raw/main/Miracle-Winter-Academy/miracle-imperfect-data/synthetic%20patients07a.xlsx)
+  (sheets *Patient* and *Sample*; simulated patients, not real data), also in
+  `Miracle-Winter-Academy/miracle-imperfect-data` in the
+  [course materials repository](https://github.com/rse-cuni/training-materials/tree/main/Miracle-Winter-Academy/miracle-imperfect-data)

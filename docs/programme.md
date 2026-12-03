@@ -30,7 +30,7 @@ and add the calendar *by URL*.
 
     | Time | Session | Track | Speaker |
     |---|---|---|---|
-    | 09:00–09:30 | **Welcome and course introduction**<br>Course overview, track organisation and practical information. | | |
+    | 09:00–09:30 | **Welcome and course introduction**<br>Course overview, track organisation and practical information.<br>[:material-file-pdf-box: Slides](https://github.com/rse-cuni/training-materials/blob/main/Miracle-Winter-Academy/lectures/01_Welcome_MIRACLE_Winter_Academy_2026_JS.pdf) | | |
     | 09:30–10:00 | **Opening lecture: Natural history of CLIP and how we do MRD in paediatric AML** | <span class="pill lecture">Lecture</span> | Jan Trka |
     | 10:00–10:40 | **Antigen Receptor Analysis in Hematological Malignancies: Clonality, MRD and Repertoire. Methods and Pitfalls** | <span class="pill lecture">Lecture</span> | Eva Froňková |
     | 10:40–11:00 | <span class="break">Coffee break</span> | | |
@@ -96,10 +96,12 @@ and add the calendar *by URL*.
 
 **Science in the Age of Agentic AI: A Practical Perspective**
 : *Jan Stuchlý* · Mon 11:00
+: [:material-file-pdf-box: Slides](https://github.com/rse-cuni/training-materials/blob/main/Miracle-Winter-Academy/lectures/02_Science_in_the_age_of_agentic_AI_JS.pdf)
 
 **Computational foundations of single-cell data analysis**
 : *Jan Stuchlý* · Tue 09:00
 : Vector and matrix representations of single-cell data; distances, matrix factorisation (PCA, NMF) and dimensionality reduction; interpretation and limitations of reduced-dimensional representations.
+: [:material-file-pdf-box: Slides](https://github.com/rse-cuni/training-materials/blob/main/Miracle-Winter-Academy/lectures/03_Computational_foundations_single_cell_JS.pdf)
 
 **Clonal origin and evolution in BCR::ABL1-positive leukaemias: lessons learned from MRD**
 : *Jan Zuna* · Tue 16:15
@@ -116,6 +118,7 @@ and add the calendar *by URL*.
 **Selected topics from statistics**
 : *Jan Stuchlý* · Thu 09:00
 : Probability and statistical reasoning in data analysis; worked examples in R.
+: [:material-file-pdf-box: Slides](https://github.com/rse-cuni/training-materials/blob/main/Miracle-Winter-Academy/lectures/04_Selected_topics_from_statistics_JS.pdf)
 : Materials: the data and the R commands from the slides, [`miracle-statistics`](https://github.com/rse-cuni/training-materials/tree/main/Miracle-Winter-Academy/miracle-statistics) in the course materials repository.
 
 **Computational analysis of single-cell and flow data**
