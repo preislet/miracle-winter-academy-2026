@@ -77,7 +77,3 @@ These let you move single-cell data between R and Python:
 install.packages("BiocManager")
 BiocManager::install(c("SingleCellExperiment", "zellkonverter", "rhdf5", "HDF5Array"))
 ```
-
-!!! note "Package list to be confirmed"
-    The instructors may add packages before the course. This page will be updated, so check it
-    again the weekend before.

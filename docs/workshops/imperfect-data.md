@@ -31,7 +31,3 @@ lecture *Selected topics from statistics*.
 4. **Imputation:** compare complete-case analysis with simple and model-based imputation.
 5. **Statistics in practice:** run the same analysis on the different versions of the data and
    discuss how much the conclusions change.
-
-## Materials
-
-- *Synthetic datasets: to be added*

@@ -42,11 +42,6 @@ it. Git gives you that. This session builds the **review loop** used for the res
     7. **Push to GitHub.** Create an Academy repository on github.com, connect to it with a
        [limited access token](#connecting-to-github-safely) and push your work.
 
-    ### Materials
-
-    - *Exercise repository: to be added*
-    - *Slides: to be added*
-
 === "Advanced"
 
     ### Learning goals

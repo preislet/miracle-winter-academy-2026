@@ -90,7 +90,3 @@ Check:
 ```bash
 python -c "import scvi, muon; print('scvi-tools and muon OK')"
 ```
-
-!!! note "Package list to be confirmed"
-    The instructors may update `environment.yml` before the course. If it changes, update your
-    environment with `conda env update -n miracle -f environment.yml`.

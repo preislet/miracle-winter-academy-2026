@@ -192,6 +192,5 @@ agent on a real task and use Git to keep control of every change.
 
 ## Materials
 
-- Basic: *to be added*
 - Advanced: [`miracle-ai-assisted-coding-II-advanced`](https://github.com/rse-cuni/training-materials/tree/main/Miracle-Winter-Academy/miracle-ai-assisted-coding-II-advanced)
   in the course materials repository (`scpipe.bundle`)
